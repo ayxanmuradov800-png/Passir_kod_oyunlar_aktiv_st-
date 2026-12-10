@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PASSİRR Kod & Brition Studio</title>
+<style>
+  :root{--bg:#0b101b;--panel:#151c2c;--card:#1e273b;--acc:#38bdf8;--gold:#fbbf24;--grn:#22c55e;--wa:#25D366;--red:#ef4444;--txt:#f8fafc}
+  *{box-sizing:border-box;font-family:sans-serif}
+  body{margin:0;background:var(--bg);color:var(--txt)}
+  .hidden{display:none!important}
+  .btn{background:var(--acc);color:#000;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+  .btn-gold{background:var(--gold);color:#000}.btn-grn{background:var(--grn);color:#fff}.btn-wa{background:var(--wa);color:#000}.btn-red{background:var(--red);color:#fff}.btn-dk{background:#334155;color:#fff}
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .lbox{background:var(--panel);border:1px solid #334155;border-radius:14px;padding:22px;max-width:400px;width:100%;text-align:center}
+  input{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}
+  .top{background:var(--panel);padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #2d3748;position:sticky;top:0;z-index:20}
+  .pill{background:#0f172a;padding:4px 9px;border-radius:7px;border:1px solid #334155;font-size:12px;font-weight:bold}
+  .nav{display:flex;overflow-x:auto;gap:6px;padding:9px 14px;background:#111827}
+  .nav button{background:var(--card);color:#fff;border:1px solid #334155;padding:7px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;font-size:12px}
+  .nav button.active{background:var(--acc);color:#000;font-weight:bold}
+  .wrap{max-width:1100px;margin:0 auto;padding:14px}
+  .card{background:var(--panel);border:1px solid #2d3748;border-radius:12px;padding:14px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .gcard{background:var(--card);border:1px solid #334155;border-radius:9px;padding:11px;display:flex;flex-direction:column;justify-content:space-between}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:99;padding:12px}
+  .mbody{background:var(--panel);border:1px solid var(--acc);border-radius:12px;max-width:520px;width:100%;padding:16px;text-align:center}
+  canvas{background:#090d16;border:1px solid #334155;border-radius:8px;max-width:100%}
+  .rs-win{background:#1e1e1e;border:1px solid #3e3e42;border-radius:10px;overflow:hidden;color:#ccc}
+  .rs-bar{background:#181818;padding:8px 12px;display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #3e3e42}
+  .rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;padding:14px}
+  .rs-tpl{background:#252526;border:1px solid #3e3e42;border-radius:8px;padding:10px;text-align:center;cursor:pointer}
+  .rs-vp{background:linear-gradient(180deg,#3b82f6 55%,#334155 55%);height:230px;position:relative;overflow:hidden}
+  .part{position:absolute;width:44px;height:44px;border:1px solid #fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;color:#fff}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="lbox">
+    <h2 style="color:var(--acc);margin:0 0 6px 0">🔐 PASSİRR KOD</h2>
+    <p style="font-size:12px;color:#94a3b8">Yaradıcı: <b>Ayxan Muradov (Alex)</b> • Brition Studio</p>
+    <input id="lu" placeholder="İstifadəçi adı (AyxanAdmin)">
+    <input id="lp" type="password" placeholder="Password (alex2026)">
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <button class="btn" style="flex:1" onclick="login(false)">Giriş / Hesab Yarat</button>
+      <button class="btn btn-gold" style="flex:1" onclick="login(true)">👑 Yaradıcı Girişi</button>
+    </div>
+    <button class="btn btn-wa" style="width:100%;margin-top:8px" onclick="waShare()">🟢 Saytı WhatsApp-da Paylaş</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="top">
+    <b style="color:var(--acc)">🔐 PASSİRR KOD <span id="abadge" class="hidden" style="background:var(--gold);color:#000;padding:2px 6px;border-radius:5px;font-size:11px">ADMIN</span></b>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <span class="pill">👤 <b id="du"></b></span>
+      <span class="pill" style="color:var(--grn)">⭐ Xal: <b id="dxp">0</b></span>
+      <span class="pill" style="color:var(--gold)">🪙 Dracet: <b id="ddr">0</b></span>
+      <span class="pill" id="dvip">💎 VIP: Yox</span>
+      <button class="btn btn-wa" onclick="waShare()">🟢 Paylaş</button>
+      <button class="btn btn-red" onclick="logout()">Çıxış</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="active" onclick="go('games',this)">🎮 265 Oyun</button>
+    <button onclick="go('lessons',this)">📚 Dərslər (+30 Xal)</button>
+    <button onclick="go('avatar',this)">👕 Avatar & Mağaza</button>
+    <button onclick="go('exch',this)">💱 Xal → Dracet</button>
+    <button onclick="go('send',this)">💸 Dracet Send</button>
+    <button onclick="go('studio',this)">🛠️ Brition Studio</button>
+    <button onclick="go('about',this)">ℹ️ Yaradıcı</button>
+  </div>
+
+  <div class="wrap">
+    <div id="t-games">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center">
+        <b>🎮 Aktiv Oyunlar (265 Oyun • Hər oyun +30 Xal)</b>
+        <input id="gsearch" onkeyup="renderGames()" placeholder="Oyun axtar..." style="width:200px;margin:0">
+      </div>
+      <div class="grid" id="ggrid"></div>
+    </div>
+
+    <div id="t-lessons" class="hidden">
+      <div class="card">
+        <h3>📚 Məktəb Dərsləri (+30 Xal)</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="btn" onclick="setLes('az')">Azərbaycan dili</button>
+          <button class="btn btn-grn" onclick="setLes('math')">Riyaziyyat</button>
+          <button class="btn btn-gold" onclick="setLes('life')">Həyat Bilgisi</button>
+          <button class="btn btn-dk" onclick="setLes('eng')">İngilis dili</button>
+        </div>
+        <div id="lbox" style="background:#0f172a;padding:14px;border-radius:8px"></div>
+      </div>
+    </div>
+
+    <div id="t-avatar" class="hidden">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <div style="width:130px;height:170px;background:#090d16;border:2px solid var(--acc);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px">
+          <div id="ahat" style="font-size:26px">🧢</div>
+          <div id="abody">🧑</div>
+          <div id="aacc" style="font-size:20px">🎒</div>
+        </div>
+        <div style="flex:1"><h3 style="margin-top:0">👕 Avatar Geyim Mağazası</h3><div class="grid" id="sgrid"></div></div>
+      </div>
+    </div>
+
+    <div id="t-exch" class="hidden">
+      <div class="card">
+        <h3>💱 Xal → Dracet & Dracet Plus (Pulsuz Dracet Yoxdur)</h3>
+        <div class="grid">
+          <div class="gcard"><b>🪙 50 Dracet</b><p style="font-size:12px">Qiymət: 100 Xal</p><button class="btn btn-gold" onclick="buyDr(100,50)">Al (100 Xal)</button></div>
+          <div class="gcard"><b>💰 200 Dracet</b><p style="font-size:12px">Qiymət: 350 Xal</p><button class="btn btn-gold" onclick="buyDr(350,200)">Al (350 Xal)</button></div>
+          <div class="gcard"><b>💎 Dracet Plus VIP</b><p style="font-size:12px">2x Xal + 0% Vergi (500 Xal)</p><button class="btn" onclick="buyVip()">Aktivləşdir</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="t-send" class="hidden">
+      <div class="card">
+        <h3>💸 Dracet Send (10% Vergi • VIP: 0%)</h3>
+        <input id="sto" placeholder="Dostunun adı (@Gunay, @Gulay)" style="max-width:300px"><br>
+        <input id="samt" type="number" placeholder="Dracet miqdarı" style="max-width:300px"><br>
+        <button class="btn btn-grn" onclick="sendDr()">Göndər 💸</button>
+        <button class="btn btn-wa" onclick="sendWa()">🟢 WhatsApp Çeki Göndər</button>
+        <p id="smsg" style="font-weight:bold"></p>
+      </div>
+    </div>
+
+    <div id="t-studio" class="hidden">
+      <div class="card" style="background:#172554;font-size:12px">📱 <b>Brition Studio:</b> Yalnız Android • Min 4 GB RAM (0.4 GB istifadə) • HONOR Pad 9</div>
+      <div class="rs-win">
+        <div class="rs-bar"><b>🟦 Brition Studio (Roblox Studio UI)</b><span>Android 4GB+ / HONOR Pad 9</span></div>
+        <div id="rs-start" class="rs-grid">
+          <div class="rs-tpl" onclick="openEd('Baseplate')">🟩<br><b>Baseplate</b></div>
+          <div class="rs-tpl" onclick="openEd('Classic Obby')">🏃‍♂️<br><b>Classic Obby</b></div>
+          <div class="rs-tpl" onclick="openEd('PASSİRR Otağı')">🔐<br><b>PASSİRR Otağı</b></div>
+          <div class="rs-tpl" onclick="openEd('Dracet Tycoon')">🏭<br><b>Dracet Tycoon</b></div>
+        </div>
+        <div id="rs-ed" class="hidden" style="padding:10px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+            <button class="btn btn-dk" onclick="closeEd()">⬅ Geri</button>
+            <button class="btn" onclick="addPart('Blok','#ef4444')">+ Blok</button>
+            <button class="btn btn-gold" onclick="addPart('Lazer','#f59e0b')">+ Lazer</button>
+            <button class="btn btn-grn" onclick="pubGame()">🚀 Yayınla</button>
+          </div>
+          <div class="rs-vp" id="rsvp"><span style="background:rgba(0,0,0,0.6);padding:4px 8px;font-size:11px;color:#fff;position:absolute;top:6px;left:6px" id="edname"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="t-about" class="hidden">
+      <div class="card">
+        <h3>ℹ️ Yaradıcı və Oyun Haqqında</h3>
+        <p><b>Yaradıcı:</b> Ayxan Muradov (Alex) • 10 yaş, 4-cü sinif</p>
